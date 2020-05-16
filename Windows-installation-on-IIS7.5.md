@@ -32,7 +32,7 @@ Main steps are:
 
 ### Install IIS modules
 
-I've used WebPI to install the following modules
+I've used the "Web Plattform Installer" (WebPI) to install the following modules
 
 - PHP 7.4.1 
 - URL Rewrite V2.1
@@ -40,6 +40,76 @@ I've used WebPI to install the following modules
 As I had already installed another PHP version on the server, I've also installed PHPManager V2.4 from https://github.com/phpmanager/phpmanager. At the first run it showed a few suggestions - I followed them all.
 
 [[images/PHPManager.png]]
+
+### Clone/install and configure Ampache
+
+I've installed Ampache into the "Default Website" into the virtual subfolder "ampache". This is done by "Add Virtual Folder", name it "ampache" and specify the physical path (I've used the default C:\inetpub\wwwroot\ampache).
+
+Then do the following in a command shell:
+```
+cd C:\inetpub\wwwroot
+git clone https://github.com/ampache/ampache.git ampache
+cd ampache
+composer install --prefer-source --no-interaction
+```
+For whatever reason (likely file access), I could not get the Web-based Installer to successfull write the config file, so I changed the relevant settings manually: rename `config\ampache.cfg.php.dist` to `config\ampache.cfg.php` and edit it.
+
+I had to change the following to make Ampache run correctly from the `http://<server>/ampache` subfolder:
+
+    web_path = "/ampache"
+    local_web_path = "http://localhost/ampache"
+
+Other required changes are obviously the database connection.
+
+    database_username = <myusername>
+    database_password = <mypassword>
+
+Other changes I mase for debugging (temporarily):
+
+    debug="true"
+    log_path="C:\inetpub\logs\ampache"
+
+I left everything else at the default values.
+
+### Configure IIS folder security 
+
+See https://stackoverflow.com/questions/14934006/iis-iusrs-and-iusr-permissions-in-iis8
+
+### Configure IIS rewriting
+
+This was kind of tricky as IIS URL Rewrite rules can be applied to a folder and will then only see the relative URL (i.e. folder prefix stripped of). Here are some helpful resources:
+- https://blog.lextudio.com/the-very-common-mistakes-when-using-iis-url-rewrite-module-a2ab7e4fee59
+- https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/testing-rewrite-rule-patterns
+I've also enabled Failed Request tracking (see https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/using-failed-request-tracing-to-trace-rewrite-rules) to actually see what IIS comes up with.
+
+The only rewrite rule I've implemented is for the `ampache/rest` folder - this is required to make Subsonic clients work. The directory has a sample .htaccess.dist file, which I've converted to an IIS rule as follows (I've got some hints from https://groups.google.com/forum/#!topicsearchin/ampache/subject$3Aiis/ampache/TIkvVFG3GRU):
+
+1. In IIS, go to the `ampache` virtual directory and open "URL rewrite". Click `Add rule` and select the `Blank rule` from the `Inbound rules` section.
+2. Add the following pattern ("Match Pattern" using "Regex")
+
+    rest/(.+).view$
+
+3. Add File/Directory conditions (see below, I've added that from the .htaccess) 
+4. Under Action select `Rewrite` for the action type and enter the following URL:
+
+    /ampache/rest/index.php?ssaction={R:1}
+
+Make sure to enable "Add query string" and optionally check "Log rewritten URL".
+
+[[images/rules.png]]
+
+[[images/actions.png]]
+
+You can use the following to test the pattern (note that the input data should be relative to the current rules directory):
+
+[[images/IIS Test pattern.png]]
+
+
+
+### Configure scheduled tasks
+
+
+
 
 
 
@@ -50,5 +120,4 @@ Running on IIS requires the URL Rewrite addon (similar to mod_rewrite on Apache)
 
 https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/using-failed-request-tracing-to-trace-rewrite-rules
 
-[[images/IIS Test pattern.png]]
 
