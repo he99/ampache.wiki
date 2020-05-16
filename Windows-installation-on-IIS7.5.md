@@ -59,12 +59,12 @@ I had to change the following to make Ampache run correctly from the `http://<se
     web_path = "/ampache"
     local_web_path = "http://localhost/ampache"
 
-Other required changes are obviously the database connection.
+Other required changes are obviously the database connection:
 
     database_username = <myusername>
     database_password = <mypassword>
 
-Other changes I mase for debugging (temporarily):
+Other changes for debugging (temporarily):
 
     debug="true"
     log_path="C:\inetpub\logs\ampache"
@@ -87,12 +87,12 @@ The only rewrite rule I've implemented is for the `ampache/rest` folder - this i
 1. In IIS, go to the `ampache` virtual directory and open "URL rewrite". Click `Add rule` and select the `Blank rule` from the `Inbound rules` section.
 2. Add the following pattern ("Match Pattern" using "Regex")
 
-    rest/(.+).view$
+    `rest/(.+).view$`
 
 3. Add File/Directory conditions (see below, I've added that from the .htaccess) 
 4. Under Action select `Rewrite` for the action type and enter the following URL:
 
-    /ampache/rest/index.php?ssaction={R:1}
+    `/ampache/rest/index.php?ssaction={R:1}`
 
 Make sure to enable "Add query string" and optionally check "Log rewritten URL".
 
@@ -100,24 +100,22 @@ Make sure to enable "Add query string" and optionally check "Log rewritten URL".
 
 [[images/actions.png]]
 
-You can use the following to test the pattern (note that the input data should be relative to the current rules directory):
+You can use the following to test the pattern (note that the input data should be relative to the current rules directory) - important is that {R:1} results in **only** the `ping` command:
 
 [[images/IIS Test pattern.png]]
 
 
-
 ### Configure scheduled tasks
 
+tbd.
 
+## Todo/open issues
 
+- To add a catalog, IIS needs read access - file system security must be changed accordingly
+- Catalog indexing seems to not work from within ampache (requires scheduled task?). As a workaround, run the following commands from a shell:
 
+    cd C:\inetpub\wwwroot\ampache\bin
+    php catalog_update.inc
 
-
-### Install URL Rewrite
-Running on IIS requires the URL Rewrite addon (similar to mod_rewrite on Apache). I've used WebPI to install the module - searching for "Rewrite" listed "URL Rewrite V2.1" which I then installed.
-
-
-
-https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/using-failed-request-tracing-to-trace-rewrite-rules
-
+Unfortunately this still does not pick up all music files - but might also be related to my music not correctly be tagged.
 
