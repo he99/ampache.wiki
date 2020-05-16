@@ -52,8 +52,9 @@ git clone https://github.com/ampache/ampache.git ampache
 cd ampache
 composer install --prefer-source --no-interaction
 ```
-For whatever reason (likely file access), I could not get the Web-based Installer to successfull write the config file, so I changed the relevant settings manually: 
-rename `config\ampache.cfg.php.dist` to `config\ampache.cfg.php` and edit it. I had to change the following to make Ampache run correctly from the `http://<server>/ampache` subfolder:
+For whatever reason (likely file access), I could not get the Web-based Installer to successfull write the config file, so I changed the relevant settings manually: rename `config\ampache.cfg.php.dist` to `config\ampache.cfg.php` and edit it.
+
+I had to change the following to make Ampache run correctly from the `http://<server>/ampache` subfolder:
 
     web_path = "/ampache"
     local_web_path = "http://localhost/ampache"
@@ -81,6 +82,27 @@ This was kind of tricky as IIS URL Rewrite rules can be applied to a folder and 
 - https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/testing-rewrite-rule-patterns
 I've also enabled Failed Request tracking (see https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/using-failed-request-tracing-to-trace-rewrite-rules) to actually see what IIS comes up with.
 
+The only rewrite rule I've implemented is for the `ampache/rest` folder - this is required to make Subsonic clients work. The directory has a sample .htaccess.dist file, which I've converted to an IIS rule as follows (I've got some hints from https://groups.google.com/forum/#!topicsearchin/ampache/subject$3Aiis/ampache/TIkvVFG3GRU):
+
+1. In IIS, go to the `ampache` virtual directory and open "URL rewrite". Click `Add rule` and select the `Blank rule` from the `Inbound rules` section.
+2. Add the following pattern ("Match Pattern" using "Regex")
+
+    rest/(.+).view$
+
+3. Add File/Directory conditions (see below, I've added that from the .htaccess) 
+4. Under Action select `Rewrite` for the action type and enter the following URL:
+
+    /ampache/rest/index.php?ssaction={R:1}
+
+Make sure to enable "Add query string" and optionally check "Log rewritten URL".
+
+[[images/rules.png]]
+
+[[images/actions.png]]
+
+You can use the following to test the pattern (note that the input data should be relative to the current rules directory):
+
+[[images/IIS Test pattern.png]]
 
 
 
@@ -98,5 +120,4 @@ Running on IIS requires the URL Rewrite addon (similar to mod_rewrite on Apache)
 
 https://docs.microsoft.com/en-us/iis/extensions/url-rewrite-module/using-failed-request-tracing-to-trace-rewrite-rules
 
-[[images/IIS Test pattern.png]]
 
