@@ -27,3 +27,5 @@ Main steps are:
 
 ### Install 
 
+[[images/IIS Test pattern.png]]
+
