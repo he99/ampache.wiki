@@ -6,14 +6,15 @@ This page shows the steps needed to install Ampache on IIS7.5 (Server 2008R2) in
 
 ### What works:
 
+Everything I need, especially:
 - Web interface and web music player
 - The Subsonic API, i.e. mobile applications using this interface
 
 ### What did/does not work (so far):
 
-- Streaming Radio stations only seem to work with mp3 streams (m3u playlists don't work)
-- Initial catalog creation did not work and had to be fixed manually (accessing the database)
-- Catalog scanning seemed not to work, so I used the command line utilities (maybe I simply did not long enough)
+- Streaming Radio stations only work with mp3 streams (m3u playlists don't work, this is an already known issue, see https://github.com/ampache/ampache/issues/1313)
+- ~Initial catalog creation did not work because the IIS process was not able to access my media folders. Adding the and had to be fixed manually (accessing the database)~ Was fixed by allowing the local IUSR account to read my media folders (see below).
+- ~Catalog scanning seemed not to work, so I used the command line utilities~ (turned out that I simply did not wait enough, scanning large media folders can take quite some time)
 
 ## Prerequisites
 
