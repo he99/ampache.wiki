@@ -76,6 +76,12 @@ I left everything else at the default values.
 
 See https://stackoverflow.com/questions/14934006/iis-iusrs-and-iusr-permissions-in-iis8
 
+To allow Ampache to access the media folders, add an ACL allowing read access for the local IUSR account.
+
+Here is as sample from my machine (make sure to search on the local system for the IUSR account and not for the Domain):
+
+[[images/IUSR folder security.png]]
+
 ### Configure IIS rewriting
 
 This was kind of tricky as IIS URL Rewrite rules can be applied to a folder and will then only see the relative URL (i.e. folder prefix stripped of). Here are some helpful resources:
