@@ -13,8 +13,8 @@ Everything I need, especially:
 ### What did/does not work (so far):
 
 - Streaming Radio stations only work with mp3 streams (m3u playlists don't work, this is an already known issue, see https://github.com/ampache/ampache/issues/1313)
-- ~Initial catalog creation did not work because the IIS process was not able to access my media folders. Adding the and had to be fixed manually (accessing the database)~ Was fixed by allowing the local IUSR account to read my media folders (see below).
-- ~Catalog scanning seemed not to work, so I used the command line utilities~ (turned out that I simply did not wait enough, scanning large media folders can take quite some time)
+- ~Initial catalog creation did not work because the IIS process was not able to access my media folders. Adding the catalog had to be done manually (accessing the database)~ Was fixed by allowing the local IUSR account to read my media folders (see below: https://github.com/he99/ampache/wiki/Windows-installation-on-IIS7.5#configure-iis-folder-security).
+- ~Catalog scanning seemed not to work, so I used the command line utilities~ (turned out that I simply did not wait long enough, scanning large media folders can take quite some time)
 
 ## Prerequisites
 
@@ -78,7 +78,7 @@ See https://stackoverflow.com/questions/14934006/iis-iusrs-and-iusr-permissions-
 
 To allow Ampache to access the media folders, add an ACL allowing read access for the local IUSR account.
 
-Here is as sample from my machine (make sure to search on the local system for the IUSR account and not for the Domain):
+Here is as sample from my machine (make sure to search on the local system for the IUSR account and not in the Domain):
 
 [[images/IUSR folder security.png]]
 
