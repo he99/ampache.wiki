@@ -9,6 +9,7 @@ This page shows the steps needed to install Ampache on IIS7.5 (Server 2008R2) in
 Everything I need, especially:
 - Web interface and web music player
 - The Subsonic API, i.e. mobile applications using this interface
+- also works for Ampache V5 (there are some notes below on the differences)
 
 ### What did/does not work (so far):
 
@@ -44,7 +45,7 @@ As I had already installed another PHP version on the server, I've also installe
 
 ### Clone/install and configure Ampache
 
-I've installed Ampache into the "Default Website" into the virtual subfolder "ampache". This is done by "Add Virtual Folder", name it "ampache" and specify the physical path (I've used the default C:\inetpub\wwwroot\ampache).
+I've installed Ampache into the "Default Website" into the virtual subfolder "ampache". This is done by "Add Virtual Folder", name it "ampache" and specify the physical path (I've used the default `C:\inetpub\wwwroot\ampache` - for Ampache V5, use `C:\inetpub\wwwroot\ampache\public` instead due to the changed webroot).
 
 Then do the following in a command shell:
 ```
