@@ -129,8 +129,15 @@ tbd.
 - To add a catalog, IIS needs read access - file system security must be changed accordingly
 - Catalog indexing seems to not work from within ampache (requires scheduled task?). As a workaround, run the following commands from a shell:
 
+```
     cd C:\inetpub\wwwroot\ampache\bin
     php catalog_update.inc
+```
 
 Unfortunately this still does not pick up all music files - but might also be related to my music not correctly be tagged.
 
+Alternatively you can run a add, update, gather art as follows
+
+```
+    php -f /var/www/ampache/bin/catalog_update.inc -- -cag
+```
