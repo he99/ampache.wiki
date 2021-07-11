@@ -53,6 +53,14 @@ git clone https://github.com/ampache/ampache.git ampache
 cd ampache
 composer install --prefer-source --no-interaction
 ```
+
+To enable the charts, an additional install step is needed (see https://github.com/ampache/ampache/wiki/chart-faq):
+
+```
+composer require szymach/c-pchart "2.*"
+```
+
+
 For whatever reason (likely file access), I could not get the Web-based Installer to successfull write the config file, so I changed the relevant settings manually: rename `config\ampache.cfg.php.dist` to `config\ampache.cfg.php` and edit it.
 
 I had to change the following to make Ampache run correctly from the `http://<server>/ampache` subfolder:
